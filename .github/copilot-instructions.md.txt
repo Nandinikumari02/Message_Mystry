@@ -1,0 +1,38 @@
+# Copilot Instructions for messagemystry
+
+## Project Overview
+- This is a Next.js app (TypeScript, App Router) bootstrapped with `create-next-app`.
+- Main UI code is in the `app/` directory. Entry point: `app/page.tsx`, layout: `app/layout.tsx`.
+- Global styles: `app/globals.css`. Public assets: `public/`.
+- Backend logic and data models are in `src/`:
+  - `src/lib/dbConnect.ts`: Database connection logic (likely MongoDB or similar)
+  - `src/model/User.ts`: User model definition
+  - `src/schemas/`: Zod schemas for validation (e.g., `acceptMessageSchema.ts`, `messageSchema.ts`, `signInSchema.ts`, `signUpSchema.ts`, `verifySchema.ts`)
+
+## Key Patterns & Conventions
+- **Validation**: All API payloads are validated with Zod schemas in `src/schemas/`.
+- **Database**: Use the helper in `src/lib/dbConnect.ts` for all DB access. Do not create new connections directly.
+- **Models**: User and other data models live in `src/model/`.
+- **App Structure**: Follow Next.js App Router conventions. Pages/components go in `app/`, not `pages/`.
+- **TypeScript**: All code should be type-safe. Use types from Zod schemas where possible.
+
+## Developer Workflows
+- **Start dev server**: `npm run dev` (or `yarn dev`, `pnpm dev`, `bun dev`)
+- **Edit UI**: Change files in `app/` and see hot reload at [http://localhost:3000](http://localhost:3000)
+- **Add validation**: Place new Zod schemas in `src/schemas/` and import where needed.
+- **Add models**: Place new Mongoose (or similar) models in `src/model/`.
+
+## Integration Points
+- **External dependencies**: Next.js, Zod, likely Mongoose (check `package.json` for details)
+- **No custom build/test scripts**: Use standard Next.js commands unless otherwise specified.
+
+## Examples
+- To validate a 6-digit code: see `src/schemas/verifySchema.ts`.
+- To connect to the database: use `src/lib/dbConnect.ts`.
+
+## Do/Don't
+- **Do**: Follow Next.js and Zod best practices, keep code modular, use TypeScript types everywhere.
+- **Don't**: Add files to `pages/`, bypass Zod validation, or connect to the DB without `dbConnect.ts`.
+
+---
+If you are unsure about a workflow or pattern, check the README or existing files in `src/` and `app/` for examples.
